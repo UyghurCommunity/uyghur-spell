@@ -82,6 +82,11 @@ cd packages/lexicon-wiki && npm test
 
 The word list can be rebuilt from a Uyghur Wikipedia dump with `packages/lexicon-wiki/scripts/build-lexicon.mjs`.
 
+## Related
+
+- [@uyghurcommunity/grammar](https://github.com/UyghurCommunity/uyghur-grammar) generates inflected noun forms (plural, possessive, case) with vowel harmony. It was measured against the same Wikipedia word list.
+- [All UyghurCommunity projects](https://uyghurcommunity.github.io/)
+
 ## License
 
 - **Code:** [MIT](LICENSE).
