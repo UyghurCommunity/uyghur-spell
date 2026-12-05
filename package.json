@@ -1,0 +1,43 @@
+{
+  "name": "@uyghurcommunity/spell",
+  "version": "0.1.0",
+  "description": "Uyghur spell-checking and correction: morphology-aware word recognition, ranked suggestions, safe normalization and a personal dictionary. No runtime dependencies.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check": "node --check src/index.js && node -e \"import('./src/index.js').then(m => { if (typeof m.createSpellChecker !== 'function') process.exit(1) })\""
+  },
+  "keywords": ["uyghur", "spellcheck", "spell-checker", "nlp", "morphology", "arabic-script", "rtl", "low-resource-languages", "ocr"],
+  "author": "UyghurCommunity",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UyghurCommunity/uyghur-spell.git"
+  },
+  "homepage": "https://github.com/UyghurCommunity/uyghur-spell#readme",
+  "bugs": "https://github.com/UyghurCommunity/uyghur-spell/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

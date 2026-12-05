@@ -1,0 +1,28 @@
+{
+  "name": "@uyghurcommunity/spell-lexicon-wiki",
+  "version": "0.1.0",
+  "description": "60,000-word Uyghur word-frequency list from Uyghur Wikipedia (CC BY-SA 4.0), for @uyghurcommunity/spell.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "import": "./index.js" },
+    "./ug-wiki.tsv": "./ug-wiki.tsv"
+  },
+  "files": ["index.js", "index.d.ts", "ug-wiki.tsv", "ATTRIBUTION.txt", "LICENSE", "README.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": ["uyghur", "lexicon", "word-list", "word-frequency", "dictionary", "spellcheck", "nlp", "wikipedia", "low-resource-languages"],
+  "author": "UyghurCommunity",
+  "license": "CC-BY-SA-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UyghurCommunity/uyghur-spell.git",
+    "directory": "packages/lexicon-wiki"
+  },
+  "homepage": "https://github.com/UyghurCommunity/uyghur-spell/tree/main/packages/lexicon-wiki#readme",
+  "publishConfig": { "access": "public" }
+}

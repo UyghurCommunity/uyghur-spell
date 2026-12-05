@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+packages/lexicon-wiki/heldout/
+*.xml.bz2
