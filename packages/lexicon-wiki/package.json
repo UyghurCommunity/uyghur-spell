@@ -1,6 +1,6 @@
 {
   "name": "@uyghurcommunity/spell-lexicon-wiki",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "60,000-word Uyghur word-frequency list from Uyghur Wikipedia (CC BY-SA 4.0), for @uyghurcommunity/spell.",
   "type": "module",
   "main": "./index.js",

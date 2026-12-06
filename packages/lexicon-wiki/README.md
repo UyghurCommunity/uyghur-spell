@@ -11,6 +11,7 @@ const spell = createSpellChecker({ words, frequencies });
 ```
 
 - **Format:** `ug-wiki.tsv` holds `word<TAB>count` lines, most frequent first, about 1.2 MB. Bundlers such as Vite and webpack emit it as a static asset through `new URL('./ug-wiki.tsv', import.meta.url)`. You can also serve the file yourself and pass `{ url }`.
+- **Excluded words:** the project uses شەرقىي تۈركىستان (East Turkistan), so the Chinese administrative name for the region and its forms are left out (`scripts/excluded-words.mjs`).
 - **Quality:** the list hasn't been reviewed by a native speaker. Wikipedia contains typos, and a minimum count filters rare forms but can't guarantee correctness.
 - **Rebuilding:** `node scripts/build-lexicon.mjs ugwiki-latest-pages-articles.xml.bz2` regenerates the list. The script is in the repository, not in the npm package.
 

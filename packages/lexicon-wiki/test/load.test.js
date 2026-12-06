@@ -26,3 +26,9 @@ test('parses comments and lines without counts', () => {
   assert.equal(frequencies.get('يېڭى'), undefined);
   assert.equal(wordListUrl.pathname.endsWith('ug-wiki.tsv'), true);
 });
+
+test('leaves out the words the project does not use', async () => {
+  const { EXCLUDED_PREFIXES } = await import('../scripts/excluded-words.mjs');
+  const tsv = (await import('node:fs')).readFileSync(new URL('../ug-wiki.tsv', import.meta.url), 'utf8');
+  for (const prefix of EXCLUDED_PREFIXES) assert.ok(!tsv.includes(prefix), prefix);
+});
