@@ -1,5 +1,9 @@
 # Changelog
 
+## spell-lexicon-wiki 0.1.1
+
+- The word list leaves out the Chinese administrative name for East Turkistan (شەرقىي تۈركىستان) and its inflected forms: 9 entries, now 59,842 words. The build and clean scripts apply the same exclusion (`scripts/excluded-words.mjs`), and a test checks it.
+
 ## 0.1.0
 
 First release, extracted from the correction engine in [uyghur-ocr](https://github.com/WarisWorks/uyghur-ocr) (`src/correction/`).

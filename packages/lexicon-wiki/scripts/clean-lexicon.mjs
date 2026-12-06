@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Apply the rounded-vowel misspelling filter (scripts/lexicon-variants.mjs) to
- * an existing lexicon without rebuilding it from the Wikipedia dump.
+ * Apply the rounded-vowel misspelling filter (scripts/lexicon-variants.mjs) and
+ * the excluded-word list (scripts/excluded-words.mjs) to an existing lexicon without rebuilding it from the Wikipedia dump.
  *
  * Usage: npm run clean:lexicon [-- path/to/lexicon.tsv] [--dry-run]
  *
@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dropRareVowelVariants } from './lexicon-variants.mjs';
+import { isExcluded } from './excluded-words.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2).filter((a) => a !== '--');
@@ -22,7 +23,7 @@ const path = resolve(args.find((a) => !a.startsWith('--')) ?? resolve(ROOT, 'ug-
 const counts = new Map();
 for (const line of readFileSync(path, 'utf8').split('\n')) {
   const [word, n] = line.split('\t');
-  if (word && n) counts.set(word, Number(n));
+  if (word && n && !isExcluded(word)) counts.set(word, Number(n));
 }
 
 const { kept, dropped } = dropRareVowelVariants(counts);
